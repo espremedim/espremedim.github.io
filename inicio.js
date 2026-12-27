@@ -30,3 +30,26 @@ const marcar = () => {
 };
 addEventListener('scroll', marcar, { passive: true });
 marcar();
+
+const faixa = document.querySelector('.faixa');
+const [volta, avanca] = document.querySelectorAll('.setas button');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const passar = lado => faixa.scrollBy({ left: lado * faixa.clientWidth * .6, behavior: calmo.matches ? 'auto' : 'smooth' });
+const limites = () => {
+  volta.disabled = faixa.scrollLeft < 8;
+  avanca.disabled = faixa.scrollLeft + faixa.clientWidth > faixa.scrollWidth - 8;
+};
+volta.addEventListener('click', () => passar(-1));
+avanca.addEventListener('click', () => passar(1));
+faixa.addEventListener('scroll', limites, { passive: true });
+addEventListener('resize', limites);
+limites();
+
+const ampliada = document.querySelector('.ampliada');
+faixa.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const origem = b.querySelector('img'), foto = ampliada.querySelector('img');
+  foto.src = origem.src;
+  foto.alt = origem.alt;
+  ampliada.showModal();
+}));
+ampliada.addEventListener('click', e => { if (e.target.tagName !== 'IMG') ampliada.close(); });
