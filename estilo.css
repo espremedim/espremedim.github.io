@@ -1,15 +1,33 @@
-:root { --fundo: #f3e4c8; --cartao: #fef6e6; --borda: #e5d7c2; --texto: #344344; --suave: #6b6458; --marca: #287b76; }
-@media (prefers-color-scheme: dark) { :root { --fundo: #0c0f16; --cartao: #151b24; --borda: #344557; --texto: #e8eef4; --suave: #9aaaba; --marca: #65b8c8; } }
+@font-face { font-family: "DM Sans"; src: url(fontes/dm_sans.ttf) format("truetype"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: Manrope; src: url(fontes/manrope.ttf) format("truetype"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --fundo: #f3e4c8; --cartao: linear-gradient(135deg, #fffefb, #fef7e8 40%, #fbefd6); --borda: #fffdf8; --contorno: #e5d7c2; --controle: #f3e9d9;
+  --texto: #344344; --suave: #665f53; --marca: #398f89; --marca2: #5da39a; --coral: #e56f50; --link: #1f6a65; --claro: #e5eee5; --trilho: #e3ebe4;
+  --bom: #0f7a45; --ruim: #bd3049; --alerta: #7a4d0b; --sobre: #fff; --vidro: rgb(246 237 223 / .7); --anel: #efe5d3; --sombra: 91 75 48;
+  --c1: linear-gradient(135deg, #477f78, #315d58); --c2: linear-gradient(135deg, #b9803f, #9c5f34); --c3: linear-gradient(135deg, #6d7e62, #4d6655);
+  --costas: linear-gradient(135deg, #315d58, #244944); --bolso: linear-gradient(135deg, #284d47, #1f3e39); --ponto: rgb(192 218 197 / .32); --rotulo: #b2cbb5; --valor: #f2f5e9;
+}
+:root[data-tema=escuro] {
+  color-scheme: dark;
+  --fundo: #0c0f16; --cartao: linear-gradient(135deg, #2b3038, #1a212b 40%, #151b24); --borda: #22323d; --contorno: #344557; --controle: #202d3b;
+  --texto: #e8eef4; --suave: #a3b2c1; --marca: #65b8c8; --marca2: #477dad; --coral: #8ca8d8; --link: #8fd3df; --claro: #243b49; --trilho: #344557;
+  --bom: #65c99a; --ruim: #f09a9a; --alerta: #e8b86d; --sobre: #07131a; --vidro: rgb(23 33 45 / .62); --anel: #101923; --sombra: 0 0 0;
+  --c1: linear-gradient(135deg, #397e91, #24566b); --c2: linear-gradient(135deg, #8f6c3e, #69512f); --c3: linear-gradient(135deg, #596e9d, #394d78);
+  --costas: linear-gradient(135deg, #263f55, #172a3b); --bolso: linear-gradient(135deg, #1b3145, #111f2d); --ponto: rgb(154 186 210 / .28); --rotulo: #b6c6d5; --valor: #e8eef4;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, sans-serif; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 "DM Sans", system-ui, sans-serif; }
+h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; align-items: center; gap: 12px; padding-top: 24px; font-weight: 700; }
+header { display: flex; align-items: center; gap: 12px; padding-top: 24px; font: 800 1.1rem Manrope, system-ui, sans-serif; }
 header img { width: 44px; height: 44px; border-radius: 12px; }
-a { color: var(--marca); }
-header a { text-decoration: none; }
-h1 { font-size: 2rem; line-height: 1.2; color: var(--marca); margin: 32px 0 8px; }
+a { color: var(--link); text-underline-offset: 3px; }
+header a { text-decoration: none; color: var(--texto); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+h1 { font-size: 2rem; line-height: 1.2; color: var(--link); margin: 32px 0 8px; }
 h2 { font-size: 1.2rem; margin: 0 0 8px; }
-section { background: var(--cartao); border: 1px solid var(--borda); border-radius: 20px; padding: 20px; margin: 16px 0; }
+section { background: var(--cartao); border: 1px solid var(--borda); border-radius: 18px; box-shadow: 0 7px 18px -8px rgb(var(--sombra) / .35); padding: 20px; margin: 16px 0; }
 p, ul { margin: 0 0 10px; }
 section > :last-child { margin-bottom: 0; }
 ul { padding-left: 22px; }
