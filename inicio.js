@@ -2,6 +2,7 @@ const raiz = document.documentElement;
 document.querySelector('.tema').addEventListener('click', e => {
   const escuro = raiz.dataset.tema !== 'escuro';
   raiz.dataset.tema = escuro ? 'escuro' : 'claro';
+  try { sessionStorage.setItem('tema', raiz.dataset.tema); } catch { }
   e.currentTarget.setAttribute('aria-pressed', escuro);
 });
 document.querySelector('.tema').setAttribute('aria-pressed', raiz.dataset.tema === 'escuro');
