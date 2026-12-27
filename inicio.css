@@ -116,3 +116,13 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tema .lua, [data-tema=escuro] .tema .sol { display: none; }
 [data-tema=escuro] .tema .lua { display: grid; }
 .quadro b.marca { display: block; line-height: 1.4; margin-top: 4px; text-wrap: balance; }
+
+/* a mesma tremida do app: 0,56 s a cada 3,16 s, começando depois de 0,6 s */
+@keyframes tremer {
+  0%, 17.72%, 100% { transform: none; }
+  1.27%, 3.80%, 6.33%, 8.86%, 11.39%, 13.92%, 16.46% { transform: translateX(-3px) rotate(-.35deg); }
+  2.53%, 5.06%, 7.59%, 10.13%, 12.66%, 15.19% { transform: translateX(3px) rotate(.35deg); }
+}
+.aviso { animation: tremer 3.16s linear .6s infinite; }
+.aviso:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .aviso { animation: none; } }
